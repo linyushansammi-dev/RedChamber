@@ -1,0 +1,499 @@
+
+/* ==============================
+   大觀園好房網
+============================== */
+
+#house {
+    background: #f8f7f3;
+    color: #333;
+}
+
+#house [hidden] {
+    display: none !important;
+}
+
+/* 頂部標題 */
+
+.house-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px;
+    background: #b48a53;
+    color: white;
+}
+
+.house-header button {
+    background: transparent;
+    color: white;
+    font-size: 25px;
+}
+
+.house-brand {
+    flex: 1;
+}
+
+.house-brand strong {
+    display: block;
+    font-size: 21px;
+}
+
+.house-brand small {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+}
+
+/* 首頁橫幅 */
+
+.house-banner {
+    padding: 28px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #eee1cb,
+        #d8dfca
+    );
+
+    color: #70573c;
+}
+
+.house-banner small {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.house-banner h2 {
+    font-family: "PMingLiU", serif;
+    font-size: 30px;
+    letter-spacing: 5px;
+    margin: 12px 0;
+}
+
+.house-banner p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* 搜尋欄 */
+
+.house-search {
+    padding: 15px 12px 8px;
+}
+
+.house-search input {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: white;
+
+    font-size: 13px;
+    outline: none;
+}
+
+/* 房屋分類 */
+
+#house-filters {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 10px 12px;
+}
+
+#house-filters button {
+    flex-shrink: 0;
+    padding: 8px 12px;
+
+    border: 1px solid #e3dbcf;
+    border-radius: 20px;
+
+    background: white;
+    color: #777;
+    font-size: 12px;
+}
+
+#house-filters button.selected {
+    background: #b48a53;
+    color: white;
+    border-color: #b48a53;
+}
+
+/* 排序工具列 */
+
+.house-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px;
+    color: #888;
+    font-size: 12px;
+}
+
+.house-toolbar select {
+    max-width: 145px;
+    padding: 7px;
+
+    border: 1px solid #ddd;
+    border-radius: 7px;
+
+    background: white;
+    color: #555;
+    font-size: 12px;
+}
+
+/* 物件列表 */
+
+#house-feed {
+    padding: 0 12px 15px;
+}
+
+.house-card {
+    overflow: hidden;
+
+    background: white;
+    border: 1px solid #e8e3da;
+    border-radius: 12px;
+
+    margin-bottom: 18px;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.house-card-image {
+    position: relative;
+    width: 100%;
+    height: 155px;
+    cursor: pointer;
+}
+
+.house-image {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.house-image span {
+    font-size: 55px;
+}
+
+.house-image strong {
+    font-family: "PMingLiU", serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: #655640;
+    margin-top: 8px;
+}
+
+.house-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 圖片標籤 */
+
+.house-image-label {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+
+    background: #ffffffdf;
+    color: #765c3d;
+
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+/* 收藏愛心 */
+
+.house-favorite {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+
+    width: 35px;
+    height: 35px;
+
+    background: white;
+    border-radius: 50%;
+
+    color: #888;
+    font-size: 24px;
+}
+
+.house-favorite.active {
+    color: #c84d5c;
+}
+
+/* 房屋卡片內容 */
+
+.house-card-content {
+    padding: 15px;
+    cursor: pointer;
+}
+
+.house-card-content h3 {
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.house-card-price {
+    color: #b06b36;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.house-card-price small {
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.house-card-meta {
+    color: #888;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+.house-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.house-tags span {
+    background: #f2eee5;
+    color: #8b7557;
+
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+}
+
+/* ==============================
+   房屋詳細介紹
+============================== */
+
+#house-detail-view {
+    padding: 16px;
+    background: white;
+}
+
+.house-back {
+    background: transparent;
+    color: #9b7849;
+    padding: 0;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.house-detail-cover {
+    height: 200px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.house-detail-name {
+    font-size: 29px;
+    margin: 20px 0 10px;
+}
+
+.house-detail-price {
+    font-size: 29px;
+    font-weight: bold;
+    color: #b06b36;
+}
+
+.house-detail-price small {
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.house-detail-meta {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.8;
+}
+
+.house-detail-section {
+    border-top: 1px solid #eee;
+    margin-top: 22px;
+    padding-top: 18px;
+}
+
+.house-detail-section h3 {
+    font-size: 17px;
+    margin: 0 0 12px;
+}
+
+.house-description {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #555;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* 房屋基本資料 */
+
+.house-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.house-spec {
+    background: #f8f6f0;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.house-spec small {
+    display: block;
+    font-size: 11px;
+    color: #999;
+    margin-bottom: 7px;
+}
+
+.house-spec strong {
+    font-size: 14px;
+    color: #655640;
+}
+
+/* 原著來源 */
+
+.house-source {
+    padding: 15px;
+    background: #f4eee2;
+    border-left: 3px solid #b48a53;
+    border-radius: 5px;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.house-source small {
+    display: block;
+    margin-top: 10px;
+    font-size: 11px;
+    color: #888;
+}
+
+/* 房仲資訊 */
+
+.house-agent {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.house-agent-avatar {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #a54c4e;
+    color: white;
+    font-size: 24px;
+}
+
+.house-agent strong {
+    font-size: 16px;
+}
+
+.house-agent p {
+    color: #999;
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+/* 功能按鈕 */
+
+.house-detail-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.house-detail-actions button {
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.house-contact-btn {
+    background: #b48a53;
+    color: white;
+}
+
+.house-save-btn {
+    background: #f4f1eb;
+    color: #777;
+}
+
+.house-save-btn.active {
+    background: #f5dfe2;
+    color: #b54c58;
+}
+
+.house-thread-btn {
+    background: #222;
+    color: white;
+}
+
+/* 底部導覽 */
+
+.house-bottom {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+
+    display: flex;
+    justify-content: space-around;
+
+    padding: 10px 0;
+    background: white;
+    border-top: 1px solid #eee;
+}
+
+.house-bottom button {
+    background: transparent;
+    color: #806b50;
+    font-size: 10px;
+}
+
+.house-bottom button span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 4px;
+}
+
+/* 空白提示 */
+
+.house-empty {
+    text-align: center;
+    color: #999;
+    padding: 45px 10px;
+    font-size: 14px;
+}

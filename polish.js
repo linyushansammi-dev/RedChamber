@@ -1,0 +1,3 @@
+const portraitKeys={"林黛玉":"daiyu","薛寶釵":"baochai","王熙鳳":"feng","賈寶玉":"baoyu","賈探春":"tanchun","史湘雲":"xiangyun","劉姥姥":"grandma","妙玉":"miaoyu","李紈":"liwan","賈元春":"yuanchun"};
+function portraitMarkup(name,fallback){const key=portraitKeys[name];return key?`<img class="red-portrait" src="images/${key}.svg" alt="${name}">`:fallback;}
+let redToastTimer;function redToast(message){let n=document.getElementById('red-toast');if(!n){n=document.createElement('div');n.id='red-toast';n.setAttribute('role','status');document.querySelector('.phone').append(n);}n.textContent=message;n.hidden=false;clearTimeout(redToastTimer);redToastTimer=setTimeout(()=>n.hidden=true,3200);}

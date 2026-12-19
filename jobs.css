@@ -1,0 +1,454 @@
+
+/* ==============================
+   金釵人才銀行
+============================== */
+
+#jobs {
+    background: #f5f7f9;
+    color: #333;
+}
+
+#jobs [hidden] {
+    display: none !important;
+}
+
+/* 頂部標題 */
+
+.jobs-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #577b9c;
+    color: white;
+}
+
+.jobs-header button {
+    background: transparent;
+    color: white;
+    font-size: 25px;
+}
+
+.jobs-brand {
+    flex: 1;
+}
+
+.jobs-brand strong {
+    display: block;
+    font-size: 21px;
+}
+
+.jobs-brand small {
+    display: block;
+    margin-top: 5px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+/* 首頁橫幅 */
+
+.jobs-banner {
+    padding: 28px 20px;
+    background: linear-gradient(
+        135deg,
+        #dce6ee,
+        #eee8db
+    );
+    color: #405e79;
+}
+
+.jobs-banner small {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.jobs-banner h2 {
+    font-family: "PMingLiU", serif;
+    font-size: 27px;
+    letter-spacing: 3px;
+    margin: 12px 0;
+}
+
+.jobs-banner p {
+    font-size: 12px;
+    margin: 0;
+}
+
+/* 分頁 */
+
+#jobs-tabs {
+    display: flex;
+    padding: 10px;
+    gap: 5px;
+    background: white;
+    border-bottom: 1px solid #eee;
+}
+
+#jobs-tabs button {
+    flex: 1;
+    padding: 10px 3px;
+    border-radius: 7px;
+    background: transparent;
+    color: #777;
+    font-size: 12px;
+}
+
+#jobs-tabs button.selected {
+    background: #577b9c;
+    color: white;
+}
+
+/* 搜尋區域 */
+
+#jobs-search-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 12px 5px;
+}
+
+#jobs-search-area input,
+#jobs-search-area select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2e8;
+    border-radius: 8px;
+    background: white;
+    color: #555;
+    font-size: 13px;
+    outline: none;
+}
+
+#jobs-result-count {
+    padding: 12px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* 人才卡片 */
+
+#jobs-feed {
+    padding: 0 12px 15px;
+}
+
+.jobs-card {
+    background: white;
+    border: 1px solid #e1e6eb;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 13px;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.jobs-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.jobs-avatar {
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: white;
+    font-size: 25px;
+}
+
+.jobs-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.jobs-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.jobs-card-info h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+.jobs-card-info p {
+    margin: 0;
+    color: #666;
+    font-size: 13px;
+}
+
+.jobs-heart {
+    background: transparent;
+    color: #999;
+    font-size: 26px;
+}
+
+.jobs-heart.active {
+    color: #c84d5c;
+}
+
+/* 技能標籤 */
+
+.jobs-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 15px 0;
+}
+
+.jobs-skills span {
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: #edf2f7;
+    color: #577b9c;
+    font-size: 11px;
+}
+
+/* 薪資 */
+
+.jobs-salary {
+    color: #577b9c;
+    font-weight: bold;
+    font-size: 17px;
+    margin: 12px 0;
+}
+
+.jobs-salary small {
+    font-weight: normal;
+    font-size: 11px;
+}
+
+/* 按鈕 */
+
+.jobs-view-btn {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #577b9c;
+    border-radius: 7px;
+    background: white;
+    color: #577b9c;
+    font-size: 13px;
+}
+
+/* ==============================
+   個人履歷
+============================== */
+
+#jobs-detail-view {
+    padding: 16px;
+    background: white;
+}
+
+.jobs-back {
+    background: transparent;
+    color: #577b9c;
+    padding: 0;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.jobs-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 25px 15px;
+    background: #eef2f6;
+    border-radius: 12px;
+}
+
+.jobs-profile .jobs-avatar {
+    width: 90px;
+    height: 90px;
+    font-size: 38px;
+}
+
+.jobs-profile h1 {
+    font-size: 26px;
+    margin: 15px 0 8px;
+}
+
+.jobs-profile p {
+    font-size: 15px;
+    color: #405e79;
+    margin: 5px 0;
+}
+
+.jobs-profile small {
+    color: #888;
+    font-size: 12px;
+}
+
+.jobs-detail-section {
+    border-top: 1px solid #eee;
+    padding-top: 18px;
+    margin-top: 22px;
+}
+
+.jobs-detail-section h3 {
+    font-size: 17px;
+    color: #405e79;
+    margin: 0 0 12px;
+}
+
+.jobs-description {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #555;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* 經歷 */
+
+.jobs-experience {
+    border-left: 2px solid #b4c6d5;
+    padding: 0 0 15px 14px;
+    margin: 15px 0;
+}
+
+.jobs-experience strong {
+    font-size: 14px;
+}
+
+.jobs-experience p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #777;
+}
+
+/* 原著來源 */
+
+.jobs-source {
+    padding: 15px;
+    background: #f4eee2;
+    border-left: 3px solid #b48a53;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.jobs-source small {
+    display: block;
+    margin-top: 10px;
+    color: #888;
+    font-size: 11px;
+}
+
+/* 履歷功能 */
+
+.jobs-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.jobs-actions button {
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.jobs-save-btn {
+    background: #eef2f6;
+    color: #577b9c;
+}
+
+.jobs-save-btn.active {
+    background: #f5dfe2;
+    color: #b54c58;
+}
+
+.jobs-interview-btn {
+    background: #577b9c;
+    color: white;
+}
+
+.jobs-thread-btn {
+    background: #222;
+    color: white;
+}
+
+.jobs-chat-btn {
+    background: #51866a;
+    color: white;
+}
+
+/* 職缺卡片 */
+
+.jobs-vacancy h3 {
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+.jobs-company {
+    font-size: 12px;
+    color: #888;
+}
+
+.jobs-vacancy p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.8;
+}
+
+/* 面試紀錄 */
+
+.jobs-interview-status {
+    display: inline-block;
+    background: #e5efe8;
+    color: #51866a;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.jobs-cancel-btn {
+    background: #f3f3f3;
+    color: #777;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 12px;
+}
+
+/* 底部導覽 */
+
+.jobs-bottom {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    background: white;
+    border-top: 1px solid #eee;
+}
+
+.jobs-bottom button {
+    background: transparent;
+    color: #577b9c;
+    font-size: 10px;
+}
+
+.jobs-bottom button span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 4px;
+}
+
+/* 空白提示 */
+
+.jobs-empty {
+    text-align: center;
+    color: #999;
+    padding: 45px 10px;
+    font-size: 14px;
+}

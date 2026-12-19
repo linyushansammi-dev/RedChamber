@@ -1,0 +1,681 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>一不小心滑入紅樓</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="threads.css">
+    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="news.css">
+    <link rel="stylesheet" href="house.css">
+    <link rel="stylesheet" href="jobs.css">
+    <link rel="stylesheet" href="people.css">
+    <link rel="stylesheet" href="dream.css">
+    <link rel="stylesheet" href="polish.css">
+</head>
+
+<body>
+
+<div class="phone">
+
+    <!-- 手機狀態列 -->
+    <div class="status-bar">
+        <span id="clock">09:41</span>
+        <div class="dynamic-island"></div>
+        <span>◉ ▰</span>
+    </div>
+
+    <!-- 歡迎畫面 -->
+    <section id="welcome" class="screen active">
+
+        <div class="welcome-content">
+
+            <p class="english">
+                RED CHAMBER ONLINE
+            </p>
+
+            <div class="welcome-symbol">❀</div>
+
+            <h1>一不小心<br>滑入紅樓</h1>
+
+            <p class="subtitle">
+                假如大觀園能上網？！
+            </p>
+
+            <button class="enter-btn"
+                    onclick="openScreen('home')">
+                進入大觀園
+            </button>
+
+            <p class="welcome-note">
+                一場跨越古今的數位旅程
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- 手機主畫面 -->
+    <section id="home" class="screen">
+
+<!-- 太虛幻境隱藏通知 -->
+<button id="dream-notice"
+        onclick="openDream()"
+        hidden>
+
+    <small>☾ 未知系統通知・現在</small>
+
+    <strong>來自太虛幻境的訊息</strong>
+
+    <span>你已看過她們的日常，是否也想知道她們的命運？</span>
+
+</button>
+
+
+        <div class="home-heading">
+            <p>RED CHAMBER ONLINE</p>
+            <h1>大觀園</h1>
+            <span>古典生活・數位連線</span>
+        </div>
+
+        <!-- 通知 -->
+        <div class="notification"
+             onclick="openScreen('chat')"
+             role="button"
+             tabindex="0"
+             onkeydown="if(event.key==='Enter') openScreen('chat')">
+
+            <div class="notification-top">
+                <span>💬 聊天室</span>
+                <span>現在</span>
+            </div>
+
+            <strong>賈府大家庭</strong>
+
+            <p>王熙鳳：@所有人 收到請回覆！</p>
+
+        </div>
+
+        <!-- App 圖示 -->
+        <div class="app-grid">
+
+            <button class="app"
+                    onclick="openScreen('threads')">
+
+                <div class="app-icon threads-icon">@</div>
+                <span>Threads</span>
+
+            </button>
+
+            <button class="app"
+                    onclick="openScreen('chat')">
+
+                <div class="app-icon chat-icon">
+                    💬
+                    <span class="badge">3</span>
+                </div>
+
+                <span>聊天室</span>
+
+            </button>
+
+            <button class="app"
+                    onclick="openScreen('news')">
+
+                <div class="app-icon news-icon">📰</div>
+                <span>紅樓新聞</span>
+
+            </button>
+
+            <button class="app"
+                    onclick="openScreen('house')">
+
+                <div class="app-icon house-icon">🏠</div>
+                <span>大觀園好房網</span>
+
+            </button>
+
+            <button class="app"
+                    onclick="openScreen('jobs')">
+
+                <div class="app-icon jobs-icon">💼</div>
+                <span>金釵人才銀行</span>
+
+            </button>
+
+            <button class="app"
+                    onclick="openScreen('people')">
+
+                <div class="app-icon people-icon">👥</div>
+                <span>人物圖鑑</span>
+
+            </button>
+
+        </div>
+
+        <!-- 底部常用 App -->
+        <div class="dock">
+
+            <button onclick="openScreen('chat')"
+                    aria-label="聊天室">💬</button>
+
+            <button onclick="openScreen('threads')"
+                    aria-label="Threads">@</button>
+
+            <button onclick="openScreen('news')"
+                    aria-label="紅樓新聞">📰</button>
+
+            <button onclick="openScreen('people')"
+                    aria-label="人物圖鑑">👥</button>
+
+        </div>
+
+    </section>
+
+    <!-- Threads -->
+    
+<!-- 紅樓 Threads -->
+
+<section id="threads" class="screen app-page">
+
+    <div class="threads-header">
+
+        <button onclick="openScreen('home')"
+                aria-label="返回主畫面">❮</button>
+
+        <div class="threads-logo">@</div>
+
+        <button onclick="showThreadsMenu()"
+                aria-label="選單">☰</button>
+
+    </div>
+
+    <div id="threads-menu" hidden>
+        <button onclick="openScreen('people')">
+            人物圖鑑
+        </button>
+        <button onclick="openScreen('chat')">
+            前往聊天室
+        </button>
+        <button onclick="showThreadsMenu()">
+            關閉選單
+        </button>
+    </div>
+
+    <div class="threads-tabs">
+
+        <button id="tab-all"
+                class="selected"
+                onclick="changeFeed('all')">
+            為你推薦
+        </button>
+
+        <button id="tab-hot"
+                onclick="changeFeed('hot')">
+            熱門貼文
+        </button>
+
+    </div>
+
+    <div id="threads-feed"></div>
+
+    <div class="threads-bottom">
+
+        <button onclick="changeFeed('all')"
+                aria-label="首頁">⌂</button>
+
+        <button onclick="changeFeed('hot')"
+                aria-label="熱門">♨</button>
+
+        <button onclick="openScreen('chat')"
+                aria-label="聊天室">☏</button>
+
+        <button onclick="openScreen('people')"
+                aria-label="人物圖鑑">♙</button>
+
+    </div>
+
+</section>
+
+
+    <!-- 聊天室 -->
+    
+<!-- 紅樓聊天室 -->
+
+<section id="chat" class="screen app-page">
+
+    <!-- 聊天室列表 -->
+
+    <div id="chat-list-view">
+
+        <div class="chat-list-header">
+
+            <button onclick="openScreen('home')"
+                    aria-label="返回主畫面">❮</button>
+
+            <h1>聊天</h1>
+
+            <button onclick="openScreen('people')"
+                    aria-label="人物圖鑑">＋</button>
+
+        </div>
+
+        <div class="chat-search">
+
+            <input type="text"
+                   id="chat-search-input"
+                   placeholder="搜尋聊天室"
+                   oninput="renderChatList()">
+
+        </div>
+
+        <div class="chat-list-caption">
+            大觀園通訊平台
+        </div>
+
+        <div id="chat-room-list"></div>
+
+    </div>
+
+    <!-- 聊天對話畫面 -->
+
+    <div id="chat-conversation-view" hidden>
+
+        <div class="conversation-header">
+
+            <button onclick="closeChatRoom()"
+                    aria-label="返回聊天室列表">❮</button>
+
+            <div class="conversation-title">
+
+                <strong id="chat-room-name"></strong>
+
+                <small id="chat-room-members"></small>
+
+            </div>
+
+            <button onclick="showChatInfo()"
+                    aria-label="聊天室資訊">☰</button>
+
+        </div>
+
+        <div id="chat-info-panel" hidden></div>
+
+        <div id="chat-messages"></div>
+
+        <div id="chat-typing" hidden>
+            對方正在輸入……
+        </div>
+
+        <div id="chat-quick-replies"></div>
+
+        <form class="chat-input-bar"
+              onsubmit="sendChatMessage(event)">
+
+            <input type="text"
+                   id="chat-message-input"
+                   placeholder="輸入訊息……"
+                   maxlength="200"
+                   autocomplete="off">
+
+            <button type="submit"
+                    aria-label="送出訊息">➤</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+    <!-- 新聞 -->
+    
+<!-- 紅樓即時新聞 -->
+
+<section id="news" class="screen app-page">
+
+    <header class="news-header">
+
+        <button onclick="openScreen('home')"
+                aria-label="返回主畫面">❮</button>
+
+        <div class="news-brand">
+            <strong>RDN 紅樓新聞</strong>
+            <small>RED CHAMBER DAILY NEWS</small>
+        </div>
+
+        <button onclick="showSavedNews()"
+                aria-label="收藏新聞">☆</button>
+
+    </header>
+
+    <!-- 新聞列表 -->
+
+    <div id="news-list-view">
+
+        <nav id="news-categories"></nav>
+
+        <div class="news-breaking">
+
+            <strong>即時快訊</strong>
+
+            <span>元妃省親引發大觀園熱烈討論</span>
+
+        </div>
+
+        <div id="news-feed"></div>
+
+    </div>
+
+    <!-- 新聞內文 -->
+
+    <div id="news-detail-view" hidden></div>
+
+    <!-- 底部導覽列 -->
+
+    <nav class="news-bottom">
+
+        <button onclick="changeNewsCategory('全部')">
+            <span>⌂</span>
+            首頁
+        </button>
+
+        <button onclick="showTrendingNews()">
+            <span>♨</span>
+            熱門
+        </button>
+
+        <button onclick="showSavedNews()">
+            <span>☆</span>
+            收藏
+        </button>
+
+    </nav>
+
+</section>
+
+
+    <!-- 房仲 -->
+    
+<!-- 大觀園好房網 -->
+
+<section id="house" class="screen app-page">
+
+    <header class="house-header">
+
+        <button onclick="openScreen('home')"
+                aria-label="返回主畫面">❮</button>
+
+        <div class="house-brand">
+            <strong>大觀園好房網</strong>
+            <small>找到屬於你的紅樓生活</small>
+        </div>
+
+        <button onclick="showFavoriteHouses()"
+                aria-label="收藏物件">♡</button>
+
+    </header>
+
+    <!-- 房屋列表 -->
+
+    <div id="house-list-view">
+
+        <div class="house-banner">
+
+            <small>RED CHAMBER REAL ESTATE</small>
+
+            <h2>住進大觀園</h2>
+
+            <p>一座庭院，一種生活。</p>
+
+        </div>
+
+        <div class="house-search">
+
+            <input id="house-search-input"
+                   type="text"
+                   placeholder="搜尋院落、人物、特色……"
+                   oninput="renderHouseList()">
+
+        </div>
+
+        <div id="house-filters"></div>
+
+        <div class="house-toolbar">
+
+            <span id="house-result-count"></span>
+
+            <select id="house-sort"
+                    onchange="renderHouseList()">
+
+                <option value="default">推薦排序</option>
+                <option value="low">租金由低到高</option>
+                <option value="high">租金由高到低</option>
+
+            </select>
+
+        </div>
+
+        <div id="house-feed"></div>
+
+    </div>
+
+    <!-- 房屋詳細資料 -->
+
+    <div id="house-detail-view" hidden></div>
+
+    <!-- 底部導覽 -->
+
+    <nav class="house-bottom">
+
+        <button onclick="showAllHouses()">
+            <span>⌂</span>
+            首頁
+        </button>
+
+        <button onclick="showCheapHouses()">
+            <span>＄</span>
+            低價物件
+        </button>
+
+        <button onclick="showFavoriteHouses()">
+            <span>♡</span>
+            我的收藏
+        </button>
+
+        <button onclick="openPrivateChat('feng')">
+            <span>☏</span>
+            聯絡房仲
+        </button>
+
+    </nav>
+
+</section>
+
+
+    <!-- 人才銀行 -->
+    
+<!-- 金釵人才銀行 -->
+
+<section id="jobs" class="screen app-page">
+
+    <header class="jobs-header">
+
+        <button onclick="openScreen('home')">❮</button>
+
+        <div class="jobs-brand">
+            <strong>金釵人才銀行</strong>
+            <small>RED CHAMBER CAREERS</small>
+        </div>
+
+        <button onclick="switchJobsTab('收藏')">♡</button>
+
+    </header>
+
+    <div id="jobs-list-view">
+
+        <div class="jobs-banner">
+
+            <small>DISCOVER YOUR POTENTIAL</small>
+
+            <h2>讓才華不被埋沒</h2>
+
+            <p>跨越時代，找到屬於自己的舞台。</p>
+
+        </div>
+
+        <div id="jobs-tabs"></div>
+
+        <div id="jobs-search-area">
+
+            <input id="jobs-search-input"
+                   placeholder="搜尋人物、職業、專長……"
+                   oninput="renderJobsList()">
+
+            <select id="jobs-category"
+                    onchange="renderJobsList()">
+
+                <option value="全部">所有職業分類</option>
+                <option value="管理經營">管理經營</option>
+                <option value="文學藝術">文學藝術</option>
+                <option value="行銷公關">行銷公關</option>
+                <option value="影音創作">影音創作</option>
+                <option value="教育文化">教育文化</option>
+
+            </select>
+
+        </div>
+
+        <div id="jobs-result-count"></div>
+
+        <div id="jobs-feed"></div>
+
+    </div>
+
+    <div id="jobs-detail-view" hidden></div>
+
+    <nav class="jobs-bottom">
+
+        <button onclick="switchJobsTab('人才')">
+            <span>♙</span>
+            找人才
+        </button>
+
+        <button onclick="switchJobsTab('職缺')">
+            <span>▣</span>
+            找工作
+        </button>
+
+        <button onclick="switchJobsTab('收藏')">
+            <span>♡</span>
+            我的收藏
+        </button>
+
+        <button onclick="switchJobsTab('面試')">
+            <span>✉</span>
+            面試紀錄
+        </button>
+
+    </nav>
+
+</section>
+
+
+    <!-- 人物圖鑑 -->
+    
+<!-- 紅樓人物圖鑑 -->
+<section id="people" class="screen app-page">
+
+    <header class="people-header">
+        <button onclick="openScreen('home')">❮</button>
+
+        <div>
+            <strong>紅樓人物圖鑑</strong>
+            <small>RED CHAMBER COLLECTION</small>
+        </div>
+
+        <button onclick="switchPeopleTab('收藏')">♡</button>
+    </header>
+
+    <div id="people-list-view">
+
+        <div class="people-banner">
+            <small>THE DREAM OF THE RED CHAMBER</small>
+            <h2>一人一故事<br>一夢一紅樓</h2>
+            <p>尋訪大觀園中的每一個身影</p>
+
+            <div id="people-progress-text"></div>
+
+            <div class="people-progress-track">
+                <div id="people-progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="people-search">
+            <input id="people-search-input"
+                   placeholder="搜尋人物、別號、居所……"
+                   oninput="renderPeople()">
+        </div>
+
+        <div id="people-tabs"></div>
+
+        <div id="people-count"></div>
+
+        <div id="people-grid"></div>
+
+    </div>
+
+    <div id="people-detail-view" hidden></div>
+
+</section>
+
+<!-- 太虛幻境隱藏系統 -->
+<section id="dream" class="screen app-page">
+
+    <header class="dream-header">
+
+        <button onclick="openScreen('home')">
+            ❮
+        </button>
+
+        <div>
+            <strong>太虛幻境</strong>
+            <small> · UNKNOWN SYSTEM</small>
+        </div>
+
+    </header>
+
+    <div id="dream-content"
+         class="dream-content">
+    </div>
+
+</section>
+
+
+
+    <!-- 手機底部返回鍵 -->
+    <button class="home-bar"
+            onclick="openScreen('home')"
+            aria-label="返回手機主畫面">
+    </button>
+
+</div>
+
+<script src="polish.js"></script>
+<script src="script.js"></script>
+<script src="threads.js"></script>
+<script src="chat.js"></script>
+<script src="news.js"></script>
+<script src="house.js"></script>
+<script src="jobs.js"></script>
+<script src="people.js"></script>
+<script src="dream.js"></script>
+
+</body>
+</html>
